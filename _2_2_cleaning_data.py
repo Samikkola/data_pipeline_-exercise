@@ -5,27 +5,63 @@
 
 import pandas as pd
 
-#function to contain all data cleaning 
-def clean_data(df1, df2, df3):
 
-    #penalty_kick has different date time, to be sure cover all sets and set invalids to NaT
+#function to contain all data cleaning 
+def clean_data(df1 : pd.DataFrame, df2 : pd.DataFrame, df3 : pd.DataFrame):
+
+    #penalty_kick has different date time,also converts to datetime type YYYY-MM-DD
     df1["date"] = pd.to_datetime(df1["date"], errors='coerce')
     df2["date"] = pd.to_datetime(df2["date"], errors='coerce')
     df3["date"] = pd.to_datetime(df3["date"], errors='coerce')
 
+    #convert object to string type for easier handling
+    object_to_string(df1)
+    object_to_string(df2)
+    object_to_string(df3)
+
+    #print(df1.info())
+    #print(df2.info())
+    #print(df3.info())
+
     #string cleaning with helper function
-    string_cleaner(df1)
-    string_cleaner(df2)
-    string_cleaner(df3)
+    columns_to_clean_df1 =["home_team","away_team","team","scorer"] #fifa_results
+    columns_to_clean_df2 =["home_team","apponent_team","winner"] #TODO:Fix spelling of opponent_team #penalty_kick
+    columns_to_clean_df3 =["home_team","away_team","home_score","away_score","tournament","city","country"] #decision
+    string_cleaner(df1, columns_to_clean_df1)
+    string_cleaner(df2, columns_to_clean_df2)
+    string_cleaner(df3, columns_to_clean_df3)
+
+    #check for missing values
+    print("Missing values detected:")
+    print(df1.isna().sum())
+    print(df2.isna().sum())
+    print(df3.isna().sum())
+    df1["scorer"] = df1["scorer"].fillna("Unknown")
+    print("Missing values in 'scorer' filled with 'Unknown', missing values in 'minute' left as is.")
+
+
+    #check for duplicates?
 
     
+#helper functions
+def object_to_string(df: pd.DataFrame):
+    target_cols = df.select_dtypes(include="object").columns
+    df[target_cols] = df[target_cols].astype("string")
+    return df
 
+def string_cleaner(df : pd.DataFrame, columns : list[str]):
 
-
-#helper function to clean string columns
-def string_cleaner(s):
-    if isinstance(s, str):
+    def clean_string(s):
+        if pd.isna(s):
+            return s
+        s = str(s)
         s = s.strip()
         s = " ".join(s.split())
         s = s.title()
-    return s
+        return s
+
+    for col in columns:     #mapping to apply the cleaning
+        if col in df.columns:
+            df[col] = df[col].map(clean_string)
+
+    return df
