@@ -1,8 +1,8 @@
 
 
-This is a file to describe the files in /data folder to help understand the data, its purpose and its dimensions. 
+This is a README file to describe the files in /data folder to help understand the data, its purpose and its dimensions. 
 Data was downloaded from Kaggle: https://www.kaggle.com/datasets/zeesolver/fifa-results/data
-
+Data is about football games and their results
 
 ## decision.csv
 This file contains final results of the game, containing following datacolumns:

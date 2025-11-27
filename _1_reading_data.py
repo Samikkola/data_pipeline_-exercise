@@ -12,7 +12,7 @@ def read_data(csv_path):
         print(f"Data readed from {csv_path}") 
         return df
     except Exception as e:
-        print("Something went wrong when fetching data!", e)
+        print("Something went wrong when reading data!", e)
         return None
 
 
