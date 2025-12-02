@@ -19,19 +19,24 @@ def clean_data(df1 : pd.DataFrame, df2 : pd.DataFrame, df3 : pd.DataFrame):
     object_to_string(df2)
     object_to_string(df3)
 
+    #fixing the spelling in one of the columns (making it match with the others)
+    df2 = df2.rename(columns={"apponent_team": "away_team"})
+
     #print(df1.info())
-    #print(df2.info())
+    print(df2.info())
     #print(df3.info())
 
     #string cleaning with helper function
     columns_to_clean_df1 =["home_team","away_team","team","scorer"] #fifa_results
-    columns_to_clean_df2 =["home_team","apponent_team","winner"] #TODO:Fix spelling of opponent_team #penalty_kick
+    columns_to_clean_df2 =["home_team","away_team","winner"] #penalty_kick
     columns_to_clean_df3 =["home_team","away_team","home_score","away_score","tournament","city","country"] #decision
     string_cleaner(df1, columns_to_clean_df1)
     string_cleaner(df2, columns_to_clean_df2)
     string_cleaner(df3, columns_to_clean_df3)
 
+    
     #check for missing values
+
     print("Missing values detected:")
     print(df1.isna().sum())
     print(df2.isna().sum())
@@ -39,8 +44,13 @@ def clean_data(df1 : pd.DataFrame, df2 : pd.DataFrame, df3 : pd.DataFrame):
     df1["scorer"] = df1["scorer"].fillna("Unknown")
     print("Missing values in 'scorer' filled with 'Unknown', missing values in 'minute' left as is.")
 
+    print("Duplicate values detected:")
+    print(df1.duplicated().sum())
+    print(df2.duplicated().sum())
+    print(df3.duplicated().sum()) #TODO: How to check this? Compare fifa_results and decisions?
+    print("Duplicates found are not really duplicates, just goal scored by same player on the same minute (or the minute is NaN)")
 
-    #check for duplicates?
+    return df1, df2, df3
 
     
 #helper functions

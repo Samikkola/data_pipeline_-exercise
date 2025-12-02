@@ -1,5 +1,6 @@
 import _1_reading_data as rd
-import _2_2_cleaning_data as cd
+import _2_1_cleaning_data as cd
+from _2_2_modify_data import fuse_penalties
 
 #Get the data
 results  = rd.read_data(rd.fifa_results_path)
@@ -7,10 +8,14 @@ penalty = rd.read_data(rd.penalty_kick_path)
 decision = rd.read_data(rd.decision_path)
 
 #Clean tha data
-cd.clean_data(results, penalty, decision)
+cleaned_results, cleaned_penalty, cleaned_decision = cd.clean_data(results, penalty, decision)
+
+#print(cleaned_results.head())
+#print(cleaned_penalty.head())
+#print(cleaned_decision.head())
+
+decision_with_penalties = fuse_penalties(cleaned_penalty, cleaned_decision)
 
 
+print(decision_with_penalties.loc[8110])
 
-print(results.head())
-print(penalty.head())
-print(decision.head())
