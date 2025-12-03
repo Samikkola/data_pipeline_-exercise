@@ -17,5 +17,5 @@ cleaned_results, cleaned_penalty, cleaned_decision = cd.clean_data(results, pena
 decision_with_penalties = fuse_penalties(cleaned_penalty, cleaned_decision)
 
 
-print(decision_with_penalties.loc[8110])
+print(decision_with_penalties.info())
 
