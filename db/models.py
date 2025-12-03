@@ -5,7 +5,7 @@ Base = declarative_base()
 
 #Datatable for decicion_with_penalties -data
 class Results(Base):
-    __tablename__="decicion_with_penalties"
+    __tablename__="decision_with_penalties"
 
     id = Column(Integer, primary_key=True, index=True)
     date = Column(Date, nullable=False )

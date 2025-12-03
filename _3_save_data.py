@@ -1,2 +1,9 @@
 #TODO: Save data into a database (sqlalchemy, ORM, alembic?)
-#This file to add data to database with alembic?
+
+from sqlalchemy import create_engine
+from config import DATABASE_URL
+
+def save_data(data):    #TODO: Fix date in database
+    
+    engine = create_engine(DATABASE_URL)
+    data.to_sql("decision_with_penalties", engine, if_exists="append", index=False)

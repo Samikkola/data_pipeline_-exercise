@@ -1,5 +1,6 @@
 import _1_reading_data as rd
 import _2_1_cleaning_data as cd
+import _3_save_data as sd
 from _2_2_modify_data import fuse_penalties
 
 #Get the data
@@ -18,4 +19,4 @@ decision_with_penalties = fuse_penalties(cleaned_penalty, cleaned_decision)
 
 
 print(decision_with_penalties.info())
-
+sd.save_data(decision_with_penalties)
