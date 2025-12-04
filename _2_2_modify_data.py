@@ -34,6 +34,28 @@ def fuse_penalties(penalties : pd.DataFrame, decision : pd.DataFrame):
 
     return df
 
-
+#calculating winning percentage
 def calculate_winning_percent(df : pd.DataFrame):
-    return None
+    
+    total_matches = (
+        df["home_team"].value_counts() + df["away_team"].value_counts()
+    ).fillna(0)
+
+    wins = df["winner"].value_counts().fillna(0)
+
+    results = pd.DataFrame({
+        "wins" : wins,
+        "matches": total_matches
+    }).fillna(0)
+
+    results["win_percentage"] = (results["wins"] / results["matches"]) * 100
+
+    #for dividing with 0 (null matches) TODO: check why possible
+    results["win_percentage"] = results["win_percentage"].fillna(0).astype(float)
+
+    results = results.reset_index()
+    results = results.rename(columns={"index": "country"})
+
+    #print(results.head())
+
+    return results

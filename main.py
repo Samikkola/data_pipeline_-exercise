@@ -1,7 +1,7 @@
 import _1_reading_data as rd
 import _2_1_cleaning_data as cd
 import _3_save_data as sd
-from _2_2_modify_data import fuse_penalties
+from _2_2_modify_data import fuse_penalties, calculate_winning_percent
 
 #Get the data
 results  = rd.read_data(rd.fifa_results_path)
@@ -19,4 +19,7 @@ decision_with_penalties = fuse_penalties(cleaned_penalty, cleaned_decision)
 
 
 print(decision_with_penalties.info())
-sd.save_data(decision_with_penalties)
+sd.save_decision(decision_with_penalties)
+
+winning_percentage = calculate_winning_percent(decision_with_penalties)
+sd.save_percentage(winning_percentage)
