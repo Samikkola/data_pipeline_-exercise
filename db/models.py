@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Date, Integer, String, Boolean
+from sqlalchemy import Column, Date, Integer, String, Boolean, Float
 from sqlalchemy.ext.declarative import declarative_base
 
 Base = declarative_base()
@@ -19,3 +19,12 @@ class Results(Base):
     neutral = Column(Boolean, nullable=False )              
     winner = Column(String, nullable=True ) # winner might be null             
     decided_by_penalties = Column(Boolean, nullable=False ) 
+
+class WinPercentage(Base):
+    __tablename__ = "country_win_percentage"
+
+    id = Column(Integer, primary_key=True, index=True)
+    country = Column(String, nullable=False)
+    wins = Column(Integer, nullable=False)
+    matches = Column(Integer, nullable=False)
+    win_percentage = Column(Float, nullable=False)

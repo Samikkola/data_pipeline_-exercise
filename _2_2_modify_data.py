@@ -4,8 +4,9 @@
 
 import pandas as pd
 
-#combining the penaltykick data to other two dataframes
+#combining the penaltykick data to decicion dataframe
 def fuse_penalties(penalties : pd.DataFrame, decision : pd.DataFrame):
+
 
     df = decision.merge(
         penalties[["date", "home_team", "away_team", "winner"]],
@@ -32,3 +33,7 @@ def fuse_penalties(penalties : pd.DataFrame, decision : pd.DataFrame):
     df["winner"] = df.apply(compute_final_winner, axis=1)
 
     return df
+
+
+def calculate_winning_percent(df : pd.DataFrame):
+    return None
