@@ -4,8 +4,8 @@
 
 import pandas as pd
 
-#combining the penaltykick data to decicion dataframe
-def fuse_penalties(penalties : pd.DataFrame, decision : pd.DataFrame):
+#combining the penaltykick data to decicion to calculate winner
+def add_winner_column(penalties : pd.DataFrame, decision : pd.DataFrame):
 
 
     df = decision.merge(
@@ -28,7 +28,7 @@ def fuse_penalties(penalties : pd.DataFrame, decision : pd.DataFrame):
         elif row["away_score"] > row["home_score"]:
             return row["away_team"]
         else:
-            return None  # tie without penalties to decide winner
+            return None  # tie whitout penalties to decide winner
 
     df["winner"] = df.apply(compute_final_winner, axis=1)
 

@@ -1,4 +1,5 @@
-#TODO:Check and clean the data. Drop data that is too old (100years?). 
+#TODO:Check and clean the data. 
+#Drop data that is too old (100years?). 
 #Drop datapoints where something is null or calculate average?
 #Do I need all csv files?
 #Make one function or separate cleaning functions?
@@ -23,7 +24,7 @@ def clean_data(df1 : pd.DataFrame, df2 : pd.DataFrame, df3 : pd.DataFrame):
     df2 = df2.rename(columns={"apponent_team": "away_team"})
 
     #print(df1.info())
-    print(df2.info())
+    #print(df2.info())
     #print(df3.info())
 
     #string cleaning with helper function
