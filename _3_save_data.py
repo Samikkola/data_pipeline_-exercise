@@ -2,14 +2,8 @@
 
 from sqlalchemy import create_engine
 from config import DATABASE_URL
+import pandas as pd
 
-#TODO make these into one abstract function
-def save_decision(data):    #TODO: Fix date in database
-    
+def save_to_db(df : pd.DataFrame, table_name : str ):
     engine = create_engine(DATABASE_URL)
-    data.to_sql("decision_with_penalties", engine, if_exists="replace", index=False)
-
-def save_percentage(data):
-
-    engine = create_engine(DATABASE_URL)
-    data.to_sql("country_win_percentage", engine, if_exists="replace", index=False)
+    df.to_sql(table_name, engine, if_exists="replace", index=False)
