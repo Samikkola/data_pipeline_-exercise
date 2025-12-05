@@ -48,12 +48,11 @@ def calculate_winning_percent(df : pd.DataFrame):
         "matches": total_matches
     }).fillna(0)
 
-    results["win_percentage"] = (results["wins"] / results["matches"]) * 100
+    results["win_percentage"] = (results["wins"] / results["matches"].replace(0, pd.NA)) * 100
 
-    #for dividing with 0 (null matches) TODO: check why possible
     results["win_percentage"] = results["win_percentage"].fillna(0).astype(float)
-    results["win_percentage"] = results["win_percentage"].round(2)
 
+    results["win_percentage"] = results["win_percentage"].round(2)
 
     results = results.reset_index()
     results = results.rename(columns={"index": "country"})
