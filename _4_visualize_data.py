@@ -3,6 +3,7 @@
 #Countries?
 
 from dash import Dash, html
+import dash_ag_grid as dag
 from sqlalchemy import create_engine
 from config import DATABASE_URL
 import pandas as pd
@@ -21,7 +22,11 @@ app = Dash()
 
 # App layout
 app.layout = [
-    html.Div(children='My First App with Data'),  
+    html.Div(children='Win percentages by countries'),
+    dag.AgGrid(
+        rowData=df.to_dict('records'),
+        columnDefs=[{"field": i} for i in df.columns]
+    ) 
 ]
 
 if __name__ == '__main__':

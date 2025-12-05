@@ -52,6 +52,8 @@ def calculate_winning_percent(df : pd.DataFrame):
 
     #for dividing with 0 (null matches) TODO: check why possible
     results["win_percentage"] = results["win_percentage"].fillna(0).astype(float)
+    results["win_percentage"] = results["win_percentage"].round(2)
+
 
     results = results.reset_index()
     results = results.rename(columns={"index": "country"})

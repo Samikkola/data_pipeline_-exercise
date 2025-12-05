@@ -2,3 +2,4 @@ pandas
 sqlalchemy
 alembic
 dash
+dash-ag-grid
