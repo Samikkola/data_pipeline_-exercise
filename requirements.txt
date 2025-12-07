@@ -3,3 +3,4 @@ sqlalchemy
 alembic
 dash
 dash-ag-grid
+pytest
