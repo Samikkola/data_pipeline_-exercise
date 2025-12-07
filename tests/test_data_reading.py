@@ -10,12 +10,11 @@ def decision():
     csv_path = os.path.join(base_dir, "data", "decision.csv")
     csv_path = os.path.abspath(csv_path)
 
-    print("CSV PATH:", csv_path)
-    print("FILE EXISTS:", os.path.exists(csv_path))
+    assert os.path.exists(csv_path), f"path not found: {csv_path}"
 
     return read_data(csv_path)
 
-#checking decision data
+#checking read data
 def test_reading_data(decision):
     assert isinstance(decision, pd.DataFrame )
     assert len(decision) > 0
