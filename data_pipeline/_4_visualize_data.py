@@ -27,15 +27,6 @@ def visualize_with_dash():
     app.layout = [
         html.Div(children='Win percentages by countries'),
         html.Hr(),
-        html.Label("Select a metric to visualize:"),
-
-        dcc.RadioItems(
-            options=[
-                {"label": "Matches", "value": "matches"},
-                {"label": "Wins", "value": "wins"},
-                {"label": "Win %", "value": "win_percentage"}
-            ], 
-        value='win_percentage', id='controls-and-radio-item'),
 
         dag.AgGrid(
             id="table",
@@ -45,8 +36,16 @@ def visualize_with_dash():
             columnSize="sizeToFit",
             defaultColDef={"resizable": True},
             style={"height": "400px", "width": "80%", "margin": "auto"},
-            #pagination=True,
-            #paginationPageSize=20,
+        ),
+        
+        html.Label("Select a metric to visualize:"),
+        dcc.RadioItems(
+            options=[
+                {"label": "Matches", "value": "matches"},
+                {"label": "Wins", "value": "wins"},
+                {"label": "Win %", "value": "win_percentage"}
+            ], 
+        value='win_percentage', id='controls-and-radio-item'
         ),
         dcc.Graph(id='controls-and-graph')
     
