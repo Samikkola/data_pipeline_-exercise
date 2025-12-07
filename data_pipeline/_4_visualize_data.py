@@ -6,8 +6,8 @@ from dash import Dash, html, dcc, callback, Output, Input
 import dash_ag_grid as dag
 import plotly.express as px
 from sqlalchemy import create_engine
-from config import DATABASE_URL
 import pandas as pd
+from config import DATABASE_URL
 
 #for db connection
 engine = create_engine(DATABASE_URL)

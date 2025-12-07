@@ -1,6 +1,6 @@
 import os
 import pytest
-from _1_reading_data import read_data
+from data_pipeline._1_reading_data import read_data
 import pandas as pd
 
 @pytest.fixture

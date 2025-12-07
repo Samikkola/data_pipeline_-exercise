@@ -1,8 +1,8 @@
-import _1_reading_data as rd
-import _2_1_cleaning_data as cd
-import _2_2_modify_data as md 
-import _3_save_data as sd
-import _4_visualize_data as vd
+import data_pipeline._1_reading_data as rd
+import data_pipeline._2_1_cleaning_data as cd
+import data_pipeline._2_2_modify_data as md 
+import data_pipeline._3_save_data as sd
+#import data_pipeline._4_visualize_data as vd
 
 ## 1.GET THE DATA
 results  = rd.read_data(rd.fifa_results_path)
