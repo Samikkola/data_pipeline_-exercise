@@ -25,6 +25,19 @@ class WinPercentage(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     country = Column(String, nullable=False)
-    wins = Column(Integer, nullable=False)
-    matches = Column(Integer, nullable=False)
-    win_percentage = Column(Float, nullable=False)
+    wins = Column(Integer, nullable=True)
+    matches = Column(Integer, nullable=True)
+    win_percentage = Column(Float, nullable=True) 
+
+class Scorers(Base):
+    __tablename__ = "scorers"
+
+    id = Column(Integer, primary_key=True, index=True)
+    date = Column(Date, nullable=False)
+    home_team = Column(String, nullable=False)
+    away_team = Column(String, nullable=False)   
+    team = Column(String, nullable=False)
+    scorer = Column(String, nullable=False)
+    minute = Column(Integer, nullable=True) #minute might be null
+    own_goal = Column(Boolean, nullable=False)
+    penalty = Column(Boolean, nullable=False)

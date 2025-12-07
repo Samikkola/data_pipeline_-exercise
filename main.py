@@ -4,7 +4,8 @@ import data_pipeline._2_2_modify_data as md
 import data_pipeline._3_save_data as sd
 import data_pipeline._4_visualize_data as vd
 
-
+#Data pipeline can be run with python main.py command in root folder
+#This also runs the Dash application in localhost
 def main():
     ## 1.GET THE DATA
     results  = rd.read_data(rd.fifa_results_path)
@@ -27,6 +28,7 @@ def main():
     ## 3.SAVE THE DATA TO DB
     sd.save_to_db(decision_with_penalties,"decision_with_penalties" )
     sd.save_to_db(winning_percentage, "country_win_percentage")
+    sd.save_to_db(cleaned_results, "scorers")
 
     ## 4.VISUALIZE THE DATA
     app = vd.visualize_with_dash()

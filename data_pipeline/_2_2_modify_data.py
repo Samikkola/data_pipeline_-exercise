@@ -4,7 +4,7 @@
 
 import pandas as pd
 
-#combining the penaltykick data to decicion to calculate winner
+#combining penaltykick data to decicion to calculate winner
 def add_winner_column(penalties : pd.DataFrame, decision : pd.DataFrame):
 
 
