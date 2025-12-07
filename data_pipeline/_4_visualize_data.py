@@ -37,7 +37,7 @@ def visualize_with_dash():
             defaultColDef={"resizable": True},
             style={"height": "400px", "width": "80%", "margin": "auto"},
         ),
-        
+
         html.Label("Select a metric to visualize:"),
         dcc.RadioItems(
             options=[
@@ -58,12 +58,12 @@ def visualize_with_dash():
     )
     def update_graph(col_chosen):
 
-        top20 = df.nlargest(20, col_chosen)
+        top20 = df.nlargest(50, col_chosen)
         fig = px.bar(
             top20.sort_values(col_chosen),
             x='country', 
             y=col_chosen,
-            title=f"Top 20 Countries by {col_chosen.replace('_', ' ').title()}",
+            title=f"Top 50 Countries by {col_chosen.replace('_', ' ').title()}",
         )
 
         fig.update_layout(
