@@ -1,57 +1,17 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/yYSwhwh8)
-# Soveltava oppimistehtävä
+# This is public repo for a classroom assignment.
 
-Tehtävän osiot (max. pisteet):
+## In this assignment, following tasks were accomplished:
 
-## 1. Data (4 pistettä)
+1. Open data was used, more info of the data used can be found in data/data_README.md
 
-Etsi ja käytä avointa API:a tai datasettiä (esim. säätiedot, valuuttakurssit, osakekurssit) aiheesta, joka kiinnostaa sinua.
+2. Data was cleaned and modified and new values were calculated from it.
 
+3. Data was saved in a SQLIte-database using ORM and sqlalchemy with alembic
 
-## 2. Datan muokkaus (6 pistettä)
+4. Data was visualized with Dash and plotly
 
-Rikasta dataa:
+5. Basic unit tests were created
 
-Lisää tietoa toisesta ulkoisesta lähteestä (API tai datasetti), tai luo uusia laskettuja muuttujia (esim. keskiarvot, trendit, jakaumat).
+6. The code was organized with modules and standard libraries were used correctly.
 
-Tee tarvittavat muokkaus- ja siivousoperaatiot. Tarkista mahdolliset ongelmat, kuten tyhjät arvot, duplikaatit jne.
-
-
-## 3. Tallennus SQLite-tietokantaan (6 pistettä)
-
-Suunnittele sopivat taulut ja relaatiot.
-
-Luo SQLite-tietokanta ja tallenna data sinne. Tällä kertaa riittää käyttää sqlalchemy-kirjastoa ja ORM:ää, alembic vapaavalintainen.
-
-Varmista, että tietokanta tukee kaikkea visualisointiin tarvittavaa dataa.
- 
-
-## 4. Visualisointi Dash/Plotlyllä (12 pistettä)
-
-Rakenna Dash-sovellus, joka:
-- Hakee dataa SQLite-tietokannasta,
-- esittää sen interaktiivisesti käyttäjälle,
-- sisältää vähintään yhden graafisen esityksen (viiva-, pylväs- tai karttakaavio), sekä
-- sisältää interaktiivisia ominaisuuksia, kuten datan suodattamisen, lajittelun tai muokkaamiseen.
- 
-
-## 5. Modulaarisuus ja pakettien käyttö (4 pistettä)
-
-Organisoi koodi funktioilla ja erillisillä Python-moduuleilla/paketeilla. Oikea tapa käyttää standardikirjastoja ja kolmannen osapuolen paketteja (esim. requests, pandas, sqlite3, plotly/dash).
-
-
-## 6. Virtuaaliympäristö (2 pistettä)
-
-Luo ja käytä virtuaaliympäristöä projektissa. Lisää requirements.txt-tiedosto, jossa on kaikki riippuvuudet.
- 
-
-## 7. Testit (2 pistettä)
-
-Tee pytestille testit johonkin sovelluksesi osaan, esimerkiksi moduuliin.
-
-
-## 8. Dokumentointi (4 pistettä)
-
-Kirjoita raportti, jossa dokumentoit ratkaisusi:
-- Selitä mitä teit ja miksi jokaisessa vaiheessa,
-- Kerro datalähteistä, muunnosmenetelmistä, tietokannan rakenteesta, visualisointivalinnoista jne.
+## This repo might be updated in the future, if I find the time for it. Especially the visualization part would need more work. 
